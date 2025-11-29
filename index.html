@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Automatic Milk Collection System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Screen 1 — Login -->
+    <section class="screen active" id="screen1" data-bg="images/login_bg.jpg">
+      <div class="overlay">
+        <img src="images/logo.png" class="logo" alt="logo" />
+        <div class="login-pane glass">
+          <div class="row">
+            <label>Customer ID</label>
+            <input id="customerId" type="text" placeholder="XXXXX" />
+          </div>
+          <div class="row">
+            <label>Date</label>
+            <input id="dateDisplay" type="text" readonly />
+          </div>
+          <div class="actions">
+            <button class="btn primary" onclick="nextToProfile()">Submit</button>
+            <button class="btn ghost" onclick="openHelp()">Help</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2 — Profile + Milk Type -->
+    <section class="screen" id="screen2" data-bg="images/profile_bg.jpg">
+      <div class="overlay">
+        <div class="profile-and-type">
+          <div class="profile-card glass">
+            <div class="avatar"></div>
+            <div class="title">USER</div>
+            <div class="cid" id="cidBadge">00000</div>
+            <div class="kv">
+              <div><span>Name :</span><b id="nameField">USER</b></div>
+              <div><span>Customer ID :</span><b id="cidField">00000</b></div>
+              <div><span>Mobile No :</span><b id="mobileField">8876554320</b></div>
+            </div>
+          </div>
+
+          <div class="type-card glass">
+            <div class="type-title"><span>🥛</span><span>Enter Milk Type</span></div>
+            <div class="type-grid">
+              <button class="type-btn" onclick="selectMilk('Cow')">
+                <img src="images/cow.png" alt="Cow" /><span>COW</span>
+              </button>
+              <button class="type-btn" onclick="selectMilk('Buffalo')">
+                <img src="images/buffalo.png" alt="Buffalo" /><span>BUFFALO</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3 — Analyzing -->
+    <section class="screen" id="screenLoading" data-bg="images/milk_bg.jpg">
+      <div class="overlay center">
+        <h1>Analyzing Milk Quality...</h1>
+        <div class="progress"><div class="bar" id="progressBar"></div></div>
+        <div id="progressText" class="pct">0%</div>
+        <div id="loadingMsg" class="hint">Please wait while we check FAT, LR and SNF values...</div>
+      </div>
+    </section>
+
+    <!-- Screen 4 — Final Summary -->
+    <section class="screen" id="screenSummary" data-bg="images/summary_bg.jpg">
+      <div class="overlay summary">
+        <h2 class="summary-title">Milk Collection Summary</h2>
+
+        <div class="summary-container">
+          <!-- Box 1 -->
+          <div class="summary-box glass">
+            <h3>Customer Details</h3>
+            <p><b>Name:</b> <span id="sumName">USER</span></p>
+            <p><b>Customer ID:</b> <span id="sumId">00000</span></p>
+            <p><b>Contact No:</b> <span id="sumContact">8876554320</span></p>
+            <p><b>Milk Type:</b> <span id="sumType">Cow</span></p>
+            <p><b>Quantity:</b> <span id="sumQty">0</span> L</p>
+          </div>
+
+          <!-- Box 2 -->
+          <div class="summary-box glass">
+            <h3>Quality & Payment</h3>
+            <p><b>FAT:</b> <span id="sumFat">0</span>%</p>
+            <p><b>LR:</b> <span id="sumLr">0</span></p>
+            <p><b>SNF:</b> <span id="sumSnf">0</span>%</p>
+            <p><b>Total Amount:</b> ₹ <span id="sumAmt">0</span></p>
+            <div class="summary-buttons">
+              <button class="btn primary" onclick="printReceipt()">🖨 Print Receipt</button>
+              <button class="btn ghost" onclick="restart()">↩ Finish & Restart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal hidden">
+    <div class="modal-body glass">
+      <h3>Help</h3>
+      <p>Enter Customer ID → Submit → Select milk type → wait for analysis → view summary → Print or Finish.</p>
+      <button class="btn primary" onclick="closeHelp()">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
